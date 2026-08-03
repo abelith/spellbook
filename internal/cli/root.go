@@ -2,10 +2,10 @@ package cli
 
 import (
 	"context"
+	"github.com/abelith/spellbook/internal/models"
 	"github.com/olekukonko/tablewriter"
 	"github.com/spf13/cobra"
 	"os"
-	"spellbook/internal/models"
 	"strings"
 )
 
@@ -63,6 +63,7 @@ func listCommands(ctx context.Context, cmd *cobra.Command, app Application) erro
 
 	if len(spells) == 0 {
 		cmd.Println("Spell book is empty. Try `spellbook add` to add your first spell")
+		return nil
 	}
 
 	return printTable(cmd, spells)

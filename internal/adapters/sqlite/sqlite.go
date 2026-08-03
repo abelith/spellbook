@@ -4,7 +4,7 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
-	"spellbook/internal/models"
+	"github.com/abelith/spellbook/internal/models"
 	"strings"
 )
 

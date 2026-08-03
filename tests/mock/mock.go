@@ -3,8 +3,8 @@ package mock
 import (
 	"context"
 	"fmt"
-	"spellbook/internal/adapters/caster"
-	"spellbook/internal/models"
+	"github.com/abelith/spellbook/internal/adapters/caster"
+	"github.com/abelith/spellbook/internal/models"
 )
 
 var testSpell = models.Spell{

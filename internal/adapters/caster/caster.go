@@ -5,9 +5,9 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"github.com/abelith/spellbook/internal/models"
 	"github.com/google/shlex"
 	"os/exec"
-	"spellbook/internal/models"
 	"text/template"
 	"time"
 )

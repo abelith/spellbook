@@ -1,8 +1,8 @@
 package cli
 
 import (
+	"github.com/abelith/spellbook/internal/models"
 	"github.com/spf13/cobra"
-	"spellbook/internal/models"
 	"strings"
 )
 

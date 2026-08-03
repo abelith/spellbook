@@ -2,7 +2,7 @@ package application
 
 import (
 	"context"
-	"spellbook/internal/models"
+	"github.com/abelith/spellbook/internal/models"
 )
 
 type SpellCaster interface {
@@ -23,6 +23,14 @@ type Application struct {
 	caster     SpellCaster
 	spellCmd   SpellCommand
 	spellQuery SpellQuery
+}
+
+func NewApplication(caster SpellCaster, cmd SpellCommand, query SpellQuery) *Application {
+	return &Application{
+		caster:     caster,
+		spellCmd:   cmd,
+		spellQuery: query,
+	}
 }
 
 func (a *Application) AddSpell(
