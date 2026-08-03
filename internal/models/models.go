@@ -6,9 +6,12 @@ import (
 )
 
 type Spell struct {
-	Name  string
-	Spell string
-	Tags  []string
+	Id          int
+	Name        string
+	Spell       string
+	ShortDesc   string
+	Description string
+	Tags        []string
 }
 
 type SpellCast struct {
