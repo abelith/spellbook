@@ -9,14 +9,6 @@ import (
 	"strings"
 )
 
-type Application interface {
-	AddSpell(ctx context.Context, spell models.Spell) error
-	GetSpell(ctx context.Context, spellName string) (models.Spell, error)
-	GetSpells(ctx context.Context, query models.SearchQuery) ([]models.Spell, error)
-	DeleteSpell(ctx context.Context, spellName string) error
-	CastSpell(ctx context.Context, spellCast models.SpellCast) (models.CastResult, error)
-}
-
 func rootCmd(app Application) func(*cobra.Command, []string) error {
 	return func(cmd *cobra.Command, args []string) error {
 		ctx := cmd.Context()
