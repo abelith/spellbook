@@ -43,5 +43,7 @@ func main() {
 
 	c := cli.NewCLI(app)
 
-	handleErr(c.Run(ctx))
+	if err := c.Run(ctx); err != nil {
+		os.Exit(1)
+	}
 }

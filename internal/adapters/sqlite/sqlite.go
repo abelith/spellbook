@@ -3,7 +3,7 @@ package sqlite
 import (
 	"context"
 	"database/sql"
-	"fmt"
+	"github.com/abelith/spellbook/internal/errors"
 	"github.com/abelith/spellbook/internal/models"
 	"strings"
 )
@@ -33,7 +33,7 @@ func NewRepo(db *sql.DB) *Repo {
 
 func (r *Repo) Init(ctx context.Context) error {
 	if r.db == nil {
-		return fmt.Errorf("no db provided")
+		return errors.ErrNoDBProvided
 	}
 
 	if _, err := r.db.ExecContext(ctx, schema); err != nil {

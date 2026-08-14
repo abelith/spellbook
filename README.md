@@ -1,4 +1,4 @@
-# spellbook 0.1.0-alpha
+# spellbook 0.2.1-alpha
 
 `spellbook` is a lightweight CLI command manager written in Go. It allows you to save complex shell commands as parameterized templates ("spells") and execute them instantly with custom arguments.
 
@@ -107,3 +107,4 @@ spellbook my-spell target=127.0.0.1
 
 ## Upcoming Features
 - Search to navigate your spell book
+- Export/import spellbooks
