@@ -81,15 +81,16 @@ func printTable(cmd *cobra.Command, spells []models.Spell) error {
 	return nil
 }
 
-func NewRootCmd(app Application) *cobra.Command {
+func NewRootCmd(ver string, app Application) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "spellbook",
 		Short: "CLI tool to store, manage and execute command templates",
 		Long: `Spellbook is a lightweight binary command manager written in Go.
 It allows you to save complex shell commands as parametrized templates (spells)
 and execute them instantly with custom arguments from anywhere in your terminal`,
-		RunE: rootCmd(app),
-		Args: cobra.ArbitraryArgs,
+		RunE:    rootCmd(app),
+		Args:    cobra.ArbitraryArgs,
+		Version: ver,
 	}
 
 	return cmd

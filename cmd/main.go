@@ -16,6 +16,9 @@ import (
 	"syscall"
 )
 
+// Version is set on build via -ldflags
+var Version = "dev"
+
 func handleErr(err error) {
 	if err != nil {
 		_, _ = fmt.Fprintln(os.Stderr, err)
@@ -41,7 +44,7 @@ func main() {
 
 	app := application.NewApplication(&caster.SpellCaster{}, repo, repo)
 
-	c := cli.NewCLI(app)
+	c := cli.NewCLI(Version, app)
 
 	if err := c.Run(ctx); err != nil {
 		os.Exit(1)

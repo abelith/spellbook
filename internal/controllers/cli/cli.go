@@ -18,11 +18,12 @@ type CLI struct {
 	root *cobra.Command
 }
 
-func NewCLI(app Application) *CLI {
-	root := NewRootCmd(app)
+func NewCLI(ver string, app Application) *CLI {
+	root := NewRootCmd(ver, app)
 	root.AddCommand(
 		NewAddCommand(app),
 		NewRmCommand(app),
+		NewSearchCmd(app),
 	)
 
 	return &CLI{

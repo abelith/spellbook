@@ -13,6 +13,7 @@ var reservedCommands = map[string]struct{}{
 	"rm":         {},
 	"help":       {},
 	"completion": {},
+	"search":     {},
 }
 
 func NewAddCommand(app Application) *cobra.Command {
@@ -34,6 +35,11 @@ func NewAddCommand(app Application) *cobra.Command {
 			}
 
 			spell.Spell = strings.Join(args, " ")
+
+			if spell.Name == "" {
+				return fmt.Errorf("%w: --name is missing", errors.ErrInsufficientArgs)
+			}
+
 			return app.AddSpell(ctx, spell)
 		},
 	}
