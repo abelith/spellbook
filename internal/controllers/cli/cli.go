@@ -28,6 +28,7 @@ func NewCLI(ver string, app Application) *CLI {
 		NewRmCommand(app),
 		NewSearchCmd(app),
 		NewExportCmd(app),
+		NewImportCmd(app),
 	)
 
 	return &CLI{
