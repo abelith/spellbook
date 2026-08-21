@@ -14,6 +14,7 @@ type Application interface {
 	DeleteSpell(ctx context.Context, spellName string) error
 	CastSpell(ctx context.Context, spellCast models.SpellCast) (models.CastResult, error)
 	ExportSpells(ctx context.Context, exp string, w io.Writer) error
+	ImportSpells(ctx context.Context, exp string, r io.Reader) error
 }
 
 type CLI struct {

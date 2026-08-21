@@ -3,6 +3,7 @@ package application
 import (
 	"context"
 	"github.com/abelith/spellbook/internal/adapters/exporter"
+	"github.com/abelith/spellbook/internal/adapters/importer"
 	"github.com/abelith/spellbook/internal/models"
 	"io"
 )
@@ -84,6 +85,27 @@ func (a *Application) ExportSpells(
 	}
 
 	if err := exporter.Export(ctx, name, ch, w); err != nil {
+		return err
+	}
+
+	if err := <-errCh; err != nil {
+		return err
+	}
+
+	return nil
+}
+
+func (a *Application) ImportSpells(
+	ctx context.Context,
+	name string,
+	r io.Reader,
+) error {
+	ch, errCh, err := importer.Import(ctx, name, r)
+	if err != nil {
+		return err
+	}
+
+	if err := a.spellCmd.Import(ctx, ch); err != nil {
 		return err
 	}
 
