@@ -14,6 +14,8 @@ var reservedCommands = map[string]struct{}{
 	"help":       {},
 	"completion": {},
 	"search":     {},
+	"export":     {},
+	"import":     {},
 }
 
 func NewAddCommand(app Application) *cobra.Command {
