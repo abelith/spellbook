@@ -4,11 +4,11 @@ import (
 	"context"
 	"database/sql"
 	"fmt"
+	"github.com/abelith/spellbook/cmd"
 	"github.com/abelith/spellbook/internal/adapters/caster"
 	"github.com/abelith/spellbook/internal/adapters/sqlite"
 	"github.com/abelith/spellbook/internal/application"
 	"github.com/abelith/spellbook/internal/config"
-	"github.com/abelith/spellbook/internal/controllers/cli"
 	_ "modernc.org/sqlite"
 	"os"
 	"os/signal"
@@ -44,9 +44,16 @@ func main() {
 
 	app := application.NewApplication(&caster.SpellCaster{}, repo, repo)
 
-	c := cli.NewCLI(Version, app)
+	root := cmd.NewRootCmd(Version, app)
+	root.AddCommand(
+		cmd.NewAddCommand(app),
+		cmd.NewRmCommand(app),
+		cmd.NewSearchCmd(app),
+		cmd.NewExportCmd(app),
+		cmd.NewImportCmd(app),
+	)
 
-	if err := c.Run(ctx); err != nil {
+	if err := root.Execute(); err != nil {
 		os.Exit(1)
 	}
 }

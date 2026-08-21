@@ -1,13 +1,24 @@
-package cli
+package cmd
 
 import (
 	"context"
 	"github.com/abelith/spellbook/internal/models"
 	"github.com/olekukonko/tablewriter"
 	"github.com/spf13/cobra"
+	"io"
 	"os"
 	"strings"
 )
+
+type Application interface {
+	AddSpell(ctx context.Context, spell models.Spell) error
+	GetSpell(ctx context.Context, spellName string) (models.Spell, error)
+	GetSpells(ctx context.Context, query models.SearchQuery) ([]models.Spell, error)
+	DeleteSpell(ctx context.Context, spellName string) error
+	CastSpell(ctx context.Context, spellCast models.SpellCast) (models.CastResult, error)
+	ExportSpells(ctx context.Context, exp string, w io.Writer) error
+	ImportSpells(ctx context.Context, exp string, r io.Reader) error
+}
 
 func rootCmd(app Application) func(*cobra.Command, []string) error {
 	return func(cmd *cobra.Command, args []string) error {
